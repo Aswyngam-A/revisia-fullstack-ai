@@ -1,0 +1,12 @@
+# Backup provider. Active with --spring.profiles.active=groq (merged over ai-service.yml: only the differences).
+spring:
+  ai:
+    openai:
+      api-key: ${GROQ_API_KEY:not-set}
+      base-url: https://api.groq.com/openai/v1
+      chat:
+        options:
+          model: ${AI_MODEL:openai/gpt-oss-120b}
+
+ai:
+  max-course-chars: 12000   # the Groq free tier has a low tokens-per-minute limit

@@ -1,0 +1,27 @@
+# Secrets
+.env
+
+# Java / Maven
+target/
+*.class
+*.log
+*.jar
+!.mvn/wrapper/*.jar
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Local files (uploaded PDFs, project hand-out)
+storage/
+/resources/
+
+# Logs and pids of start.sh
+.run/

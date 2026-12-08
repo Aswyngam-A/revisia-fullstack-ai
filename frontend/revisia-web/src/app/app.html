@@ -1,0 +1,18 @@
+<mat-toolbar class="top">
+  <span class="material-symbols-outlined logo">school</span>
+  <span class="brand">RévisIA</span>
+  <span class="spacer"></span>
+  @if (auth.user(); as user) {
+    <span class="who">
+      <span class="name">{{ user.name }}</span>
+      <span class="role">{{ user.role === 'TEACHER' ? 'Enseignant' : 'Étudiant' }}</span>
+    </span>
+    <button mat-stroked-button (click)="auth.logout()" aria-label="Déconnexion">
+      <span class="material-symbols-outlined">logout</span>
+      <span class="label">Déconnexion</span>
+    </button>
+  }
+</mat-toolbar>
+<main>
+  <router-outlet />
+</main>

@@ -1,0 +1,88 @@
+@use '@angular/material' as mat;
+
+// The colours of the whole app come from this theme. To change the brand colour, change the
+// two palettes below (azure, blue, violet, cyan, green, orange, rose, red, ...). Everything else
+// (buttons, chips, focus rings, our own CSS through --mat-sys-* variables) follows.
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$green-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  color-scheme: light;
+  // a softly tinted page, so white cards stand out
+  background-color: var(--mat-sys-surface-container-low);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  min-height: 100%;
+}
+
+// ---- Shared layout classes, used by every screen ----
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  h1 {
+    margin: 0;
+    font: var(--mat-sys-headline-medium);
+  }
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+  color: var(--mat-sys-primary);
+  text-decoration: none;
+  font: var(--mat-sys-label-large);
+}
+
+// "nothing here yet" and "loading" blocks
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+
+  .material-symbols-outlined { font-size: 48px; opacity: 0.6; }
+  &.error { color: var(--mat-sys-error); }
+}
+
+// status chips (GENERATING, DRAFT, ...)
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font: var(--mat-sys-label-medium);
+  background: var(--mat-sys-surface-container-highest);
+  color: var(--mat-sys-on-surface-variant);
+
+  &.draft { background: var(--mat-sys-tertiary-container); color: var(--mat-sys-on-tertiary-container); }
+  &.published { background: var(--mat-sys-primary-container); color: var(--mat-sys-on-primary-container); }
+  &.failed { background: var(--mat-sys-error-container); color: var(--mat-sys-on-error-container); }
+}

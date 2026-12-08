@@ -1,0 +1,21 @@
+server:
+  port: 8082
+spring:
+  grpc:
+    server:
+      port: 9082   # gRPC port (HTTP stays on 8082)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/course_db
+    username: revisia
+    password: ${DB_PASSWORD:revisia}   # local dev default
+  jpa:
+    hibernate:
+      ddl-auto: validate   # tables come from Flyway; Hibernate only checks that entities match them
+  servlet:
+    multipart:
+      max-file-size: 20MB      # largest PDF a teacher can upload
+      max-request-size: 20MB
+
+# Folder where the PDFs and the cover images are written (relative to where the service is started)
+storage:
+  path: ./storage/courses

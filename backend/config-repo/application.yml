@@ -1,0 +1,11 @@
+# Shared by every service (the config server merges it into each service's config).
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+# Shared by the gateway (checks the token) and user-service (creates it).
+# The secret is NEVER written here: it comes from the JWT_SECRET environment variable.
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-minutes: 120

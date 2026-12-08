@@ -1,0 +1,7 @@
+RévisIA
+Copyright 2026 Amel Maouchi. All rights reserved (see the LICENSE file).
+
+This project includes software developed by third parties, each under its own license
+(this notice does not change those licenses):
+Spring Boot, Spring Cloud, Spring AI, Spring for GraphQL, gRPC, Angular and Angular Material,
+PostgreSQL JDBC driver, Flyway, Apache PDFBox, Datafaker, and their dependencies.

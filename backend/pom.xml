@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- Parent POM: every service inherits Java version and library versions from here. -->
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.0</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>dz.revisia</groupId>
+  <artifactId>revisia-parent</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>revisia-parent</name>
+
+  <properties>
+    <java.version>21</java.version>
+    <spring-cloud.version>2026.0.0</spring-cloud.version>
+    <spring-ai.version>2.1.0</spring-ai.version>
+    <datafaker.version>2.7.0</datafaker.version>
+    <pdfbox.version>3.0.8</pdfbox.version>
+  </properties>
+
+  <!-- One module per service, plus the shared gRPC contracts (proto). -->
+  <modules>
+    <module>proto</module>
+    <module>config-server</module>
+    <module>discovery-server</module>
+    <module>api-gateway</module>
+    <module>user-service</module>
+    <module>course-service</module>
+    <module>ai-service</module>
+    <module>quiz-service</module>
+    <module>attempt-service</module>
+  </modules>
+
+  <!-- BOMs: they fix the version of every Spring Cloud / Spring AI library, so children declare none. -->
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-dependencies</artifactId>
+        <version>${spring-cloud.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.ai</groupId>
+        <artifactId>spring-ai-bom</artifactId>
+        <version>${spring-ai.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+</project>

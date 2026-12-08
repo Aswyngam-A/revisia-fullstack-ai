@@ -1,0 +1,29 @@
+# REST, GraphQL et gRPC
+
+# 1. REST
+
+REST est un style d'architecture pour les services web. Il organise l'application autour de ressources, par exemple un cours ou un quiz, identifiées par une adresse URL. Les opérations utilisent les verbes du protocole HTTP : GET pour lire, POST pour créer, PUT pour remplacer, DELETE pour supprimer.
+
+Le serveur répond avec un code de statut : 200 pour un succès, 201 pour une création, 400 pour une requête invalide, 401 quand l'utilisateur n'est pas authentifié, 403 quand il n'a pas le droit, 404 quand la ressource n'existe pas. Les données sont le plus souvent échangées au format JSON.
+
+REST est simple, très répandu et bien adapté aux opérations sur des ressources et à l'envoi de fichiers. Son défaut est que chaque adresse renvoie une structure fixe : un écran qui a besoin de données de plusieurs ressources doit faire plusieurs requêtes.
+
+# 2. GraphQL
+
+GraphQL est un langage de requête pour les interfaces de programmation. Le serveur publie un schéma qui décrit les types de données et leurs champs. Le client envoie une seule requête, sur un seul point d'accès, et indique précisément les champs dont il a besoin.
+
+Une requête (query) sert à lire des données. Une mutation sert à les modifier. GraphQL évite deux problèmes de REST : le sur-chargement, quand la réponse contient des champs inutiles, et le sous-chargement, quand il faut enchaîner plusieurs requêtes pour obtenir toutes les données d'un écran.
+
+GraphQL convient bien aux données imbriquées, comme un quiz avec ses questions et leurs réponses, et aux écrans qui n'ont pas tous besoin des mêmes champs. Il est moins pratique pour envoyer des fichiers.
+
+# 3. gRPC
+
+gRPC est un système d'appel de procédure à distance créé par Google. Le contrat entre le client et le serveur est écrit dans un fichier .proto, au format Protocol Buffers. Un compilateur génère le code des deux côtés, ce qui garantit que les messages ont la même structure.
+
+Les messages sont encodés en binaire et transportés par HTTP/2 : les échanges sont plus rapides et plus compacts qu'avec du JSON. gRPC gère aussi le streaming : le serveur peut envoyer plusieurs messages à la suite en réponse à une seule requête, par exemple pour afficher un texte mot par mot.
+
+Les navigateurs ne parlent pas gRPC directement. Il est donc surtout utilisé entre services internes d'un même système, alors que REST ou GraphQL sont utilisés entre le navigateur et le serveur.
+
+# 4. Comment choisir
+
+On choisit REST pour des opérations simples sur des ressources et pour l'envoi de fichiers. On choisit GraphQL quand l'interface a besoin de données imbriquées et variables. On choisit gRPC pour la communication rapide et typée entre nos propres services, surtout quand il faut du streaming.

@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package revisia;
+
+option java_multiple_files = true;
+option java_package = "dz.revisia.proto";
+
+// Contract between quiz-service (client) and course-service (server).
+// Field numbers identify the fields on the wire: never reuse or renumber them.
+service CourseService {
+  // Returns the title and the text extracted from the PDF at upload.
+  rpc GetCourseText(GetCourseTextRequest) returns (CourseText);
+}
+
+message GetCourseTextRequest {
+  int64 course_id = 1;
+}
+
+message CourseText {
+  string title = 1;
+  string text = 2;
+  int64 teacher_id = 3; // owner of the course: quiz-service refuses to generate a quiz on someone else's course
+}

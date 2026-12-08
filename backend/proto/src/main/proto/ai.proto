@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package revisia;
+
+option java_multiple_files = true;
+option java_package = "dz.revisia.proto";
+
+// Contract between quiz-service / attempt-service (clients) and ai-service (server).
+// Field numbers identify the fields on the wire: never reuse or renumber them.
+service AiService {
+  // Unary: one request (a course), one response (a complete quiz).
+  rpc GenerateQuiz(GenerateQuizRequest) returns (GeneratedQuiz);
+
+  // Server-streaming: one request, then many responses (pieces of text) until the explanation is complete.
+  rpc ExplainAnswer(ExplainAnswerRequest) returns (stream ExplainChunk);
+}
+
+enum Difficulty {
+  DIFFICULTY_UNSPECIFIED = 0; // proto3 requires a zero value: it means "not set"
+  EASY = 1;
+  MEDIUM = 2;
+  HARD = 3;
+}
+
+message GenerateQuizRequest {
+  string course_title = 1;
+  string course_text = 2;
+  Difficulty difficulty = 3;
+  int32 question_count = 4; // 5 to 20
+}
+
+message GeneratedQuiz {
+  string title = 1;
+  repeated GeneratedQuestion questions = 2;
+}
+
+// Names start with "Generated" so they never clash with the quiz-service contract later.
+message GeneratedQuestion {
+  string text = 1;
+  string explanation = 2;
+  repeated GeneratedChoice choices = 3; // 4 choices, exactly one with correct = true
+}
+
+message GeneratedChoice {
+  string text = 1;
+  bool correct = 2;
+}
+
+message ExplainAnswerRequest {
+  string question_text = 1;
+  repeated string choices = 2;
+  string correct_choice = 3;
+  string student_choice = 4;
+  string explanation = 5; // the explanation already written by the AI at generation time, as a base
+}
+
+message ExplainChunk {
+  string text = 1;
+}

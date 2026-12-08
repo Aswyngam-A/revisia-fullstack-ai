@@ -1,0 +1,13 @@
+server:
+  port: 8888
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native            # read plain files from a folder instead of a Git repository
+  cloud:
+    config:
+      server:
+        native:
+          # relative to the folder the server is started from (backend/config-server)
+          search-locations: file:../config-repo

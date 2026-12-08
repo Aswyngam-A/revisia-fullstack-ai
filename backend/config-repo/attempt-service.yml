@@ -1,0 +1,24 @@
+server:
+  port: 8085
+spring:
+  grpc:
+    client:
+      channel:
+        # Eureka only knows the HTTP ports, so the gRPC addresses are configured here
+        quiz:
+          target: localhost:9083   # quiz-service (GetAnswerKey)
+        ai:
+          target: localhost:9084   # ai-service (ExplainAnswer)
+  graphql:
+    http:
+      path: /api/attempts/graphql     # under /api/attempts/ so the gateway route already covers it
+    graphiql:
+      enabled: true                   # browser tool to try queries (development)
+      path: /api/attempts/graphiql
+  datasource:
+    url: jdbc:postgresql://localhost:5432/attempt_db
+    username: revisia
+    password: ${DB_PASSWORD:revisia}   # local dev default
+  jpa:
+    hibernate:
+      ddl-auto: validate   # tables come from Flyway; Hibernate only checks that entities match them

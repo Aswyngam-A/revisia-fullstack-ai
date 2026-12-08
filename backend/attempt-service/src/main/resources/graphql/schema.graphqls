@@ -1,0 +1,19 @@
+type Query {
+  # Statistics of one quiz. Only the teacher who owns the quiz can read them.
+  dashboard(quizId: ID!): Dashboard!
+}
+
+type Dashboard {
+  quizId: ID!
+  attemptCount: Int!
+  averageScore: Float!   # in points; compare with maxScore
+  maxScore: Int!
+  # The questions missed by the largest share of attempts, worst first. limit defaults to 3.
+  mostMissedQuestions(limit: Int! = 3): [MissedQuestion!]!
+}
+
+type MissedQuestion {
+  questionId: ID!
+  questionText: String!
+  missRate: Float!       # share of attempts that missed it, from 0 to 1
+}

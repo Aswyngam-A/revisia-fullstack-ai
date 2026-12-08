@@ -1,0 +1,79 @@
+# GraphQL schema of quiz-service. Schema first: every query / mutation below has a Java method
+# with the same name (@QueryMapping / @MutationMapping in QuizGraphQlController).
+
+type Query {
+    "The quizzes of the logged-in teacher (any status)."
+    myQuizzes: [Quiz!]!
+    "A teacher gets one of THEIR quizzes. A student gets it only if it is PUBLISHED (no answers)."
+    quiz(id: ID!): Quiz
+    "The published quizzes: what students can take."
+    publishedQuizzes: [Quiz!]!
+}
+
+type Mutation {
+    "Asks for a quiz on a course of the teacher. Returns AT ONCE with status GENERATING; the AI works in the background."
+    requestQuiz(courseId: ID!, difficulty: Difficulty!, questionCount: Int!): Quiz!
+    "Replaces the text, explanation and choices of a question. Only while the quiz is a DRAFT."
+    updateQuestion(id: ID!, input: QuestionInput!): Question!
+    "Deletes a question. Only while the quiz is a DRAFT."
+    deleteQuestion(id: ID!): Boolean!
+    "DRAFT -> PUBLISHED: the quiz becomes visible to students."
+    publishQuiz(id: ID!): Quiz!
+}
+
+type Quiz {
+    id: ID!
+    courseId: ID!
+    title: String!
+    difficulty: Difficulty!
+    questionCount: Int!
+    status: QuizStatus!
+    errorMessage: String
+    createdAt: String!
+    publishedAt: String
+    "Where to download the cover image (served by course-service)."
+    coverUrl: String!
+    questions: [Question!]!
+}
+
+type Question {
+    id: ID!
+    position: Int!
+    text: String!
+    "null for students: it would give the answer away."
+    explanation: String
+    choices: [Choice!]!
+}
+
+type Choice {
+    id: ID!
+    position: Int!
+    text: String!
+    "null for students: the answer key never reaches the browser before the attempt is submitted."
+    correct: Boolean
+}
+
+enum Difficulty {
+    EASY
+    MEDIUM
+    HARD
+}
+
+enum QuizStatus {
+    GENERATING
+    DRAFT
+    PUBLISHED
+    FAILED
+}
+
+input QuestionInput {
+    text: String!
+    explanation: String!
+    "Exactly 4 choices, exactly one with correct: true."
+    choices: [ChoiceInput!]!
+}
+
+input ChoiceInput {
+    text: String!
+    correct: Boolean!
+}

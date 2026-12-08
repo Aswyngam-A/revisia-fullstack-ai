@@ -1,0 +1,14 @@
+server:
+  port: 8081
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/user_db
+    username: revisia
+    password: ${DB_PASSWORD:revisia}   # local dev default
+  jpa:
+    hibernate:
+      ddl-auto: validate   # tables come from Flyway; Hibernate only checks that entities match them
+
+# Used only with the "seed" profile: how many students to create (ids 101, 102, ...)
+seed:
+  student-count: 40

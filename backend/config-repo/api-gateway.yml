@@ -1,0 +1,36 @@
+server:
+  port: 8080
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          # lb://<name> = "ask Eureka where <name> runs" (client-side load balancing)
+          routes:
+            - id: user-service-auth
+              uri: lb://user-service
+              predicates:
+                - Path=/api/auth/**
+            - id: user-service-users
+              uri: lb://user-service
+              predicates:
+                - Path=/api/users/**
+            - id: course-service
+              uri: lb://course-service
+              predicates:
+                - Path=/api/courses/**
+            - id: quiz-service
+              uri: lb://quiz-service
+              predicates:
+                - Path=/api/quizzes/**
+            - id: attempt-service
+              uri: lb://attempt-service
+              predicates:
+                - Path=/api/attempts/**
+          # The Angular app (port 4200) calls the gateway (port 8080): another origin, so CORS must allow it
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "http://localhost:4200"
+                allowedMethods: "*"
+                allowedHeaders: "*"

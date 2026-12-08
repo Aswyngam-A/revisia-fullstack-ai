@@ -1,0 +1,16 @@
+# PostgreSQL only (Docker is optional in this project; it just saves setup time).
+services:
+  postgres:
+    image: postgres:16
+    container_name: revisia-postgres
+    environment:
+      POSTGRES_USER: revisia
+      POSTGRES_PASSWORD: revisia   # local dev only
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # runs once, on first start of an empty volume
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+volumes:
+  pgdata:

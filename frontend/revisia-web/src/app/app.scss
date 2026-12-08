@@ -1,0 +1,21 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 8px;
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+.logo { color: var(--mat-sys-primary); font-size: 28px; }
+.brand { font: var(--mat-sys-title-large); font-weight: 500; color: var(--mat-sys-primary); }
+.spacer { flex: 1; }
+.who { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; margin-right: 8px; }
+.name { font: var(--mat-sys-label-large); }
+.role { font: var(--mat-sys-label-small); color: var(--mat-sys-on-surface-variant); }
+button .material-symbols-outlined { font-size: 20px; margin-right: 6px; vertical-align: middle; }
+// on a phone: icon only, and the name is hidden to keep the bar on one line
+@media (max-width: 560px) {
+  .who, button .label { display: none; }
+  button .material-symbols-outlined { margin-right: 0; }
+}

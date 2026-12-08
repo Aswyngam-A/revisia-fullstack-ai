@@ -1,0 +1,33 @@
+# Introduction aux microservices
+
+# 1. Du monolithe aux microservices
+
+Une application monolithique regroupe toutes ses fonctionnalités dans un seul programme déployé en un bloc. Elle est simple à démarrer, mais elle devient difficile à faire évoluer : la moindre modification oblige à tester et à redéployer toute l'application, et une panne dans une partie peut arrêter l'ensemble.
+
+Une architecture en microservices découpe l'application en petits services indépendants. Chaque service est responsable d'une seule fonction métier, par exemple la gestion des utilisateurs, des cours ou des quiz. Il peut être développé, déployé et mis à l'échelle séparément des autres.
+
+# 2. Un service, une responsabilité, une base de données
+
+Le découpage se fait par domaine métier et non par couche technique. Chaque microservice possède ses propres données : c'est le principe de la base de données par service. Un service ne lit jamais directement la base d'un autre service. Pour obtenir une information qu'il ne possède pas, il interroge l'autre service par son interface, en REST ou en gRPC. Cette règle garantit l'indépendance des services, mais elle oblige à accepter que la cohérence entre les données soit gérée par l'application.
+
+# 3. Les services techniques
+
+Une architecture en microservices s'appuie sur des services techniques qui ne portent aucune logique métier.
+
+Le serveur de configuration centralise les fichiers de configuration de tous les services : un port, une adresse ou un mot de passe se change à un seul endroit.
+
+Le serveur de découverte, par exemple Eureka, est un annuaire. Chaque service s'y enregistre au démarrage avec son nom et son adresse, puis envoie des signaux réguliers pour prouver qu'il fonctionne encore. Les autres services demandent à l'annuaire où se trouve un service à partir de son nom, au lieu de connaître son adresse fixe.
+
+La passerelle d'API (API gateway) est le point d'entrée unique de l'application. Le navigateur ne connaît qu'elle. Elle route chaque requête vers le bon service, gère le CORS et vérifie l'identité de l'utilisateur, par exemple grâce à un jeton JWT, avant de transmettre la requête.
+
+# 4. La communication entre services
+
+Une communication synchrone est une requête dont l'appelant attend la réponse, par exemple un appel REST ou gRPC. Elle est simple à comprendre, mais l'appelant est bloqué si l'autre service est lent ou indisponible.
+
+Une communication asynchrone ne fait pas attendre l'appelant. Le service répond immédiatement et le travail long continue en arrière-plan ; l'utilisateur est prévenu à la fin. C'est le cas de la génération d'un quiz par une intelligence artificielle, qui peut durer plusieurs dizaines de secondes.
+
+# 5. Avantages et inconvénients
+
+Les avantages principaux sont le déploiement indépendant, la mise à l'échelle ciblée des services les plus sollicités, la liberté de choix des technologies et l'isolation des pannes.
+
+Les inconvénients sont une complexité plus grande : il faut gérer le réseau, les pannes partielles, la supervision et la cohérence des données. Les microservices ne sont donc pas toujours le bon choix pour une petite application.

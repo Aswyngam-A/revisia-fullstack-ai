@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package revisia;
+
+option java_multiple_files = true;
+option java_package = "dz.revisia.proto";
+
+// Contract between attempt-service (client) and quiz-service (server).
+// Field numbers identify the fields on the wire: never reuse or renumber them.
+service QuizService {
+  // The answer key of a PUBLISHED quiz (used to grade an attempt and to build the dashboard).
+  // A quiz that is not PUBLISHED has no answer key: NOT_FOUND.
+  rpc GetAnswerKey(GetAnswerKeyRequest) returns (AnswerKey);
+}
+
+message GetAnswerKeyRequest {
+  int64 quiz_id = 1;
+}
+
+message AnswerKey {
+  int64 quiz_id = 1;
+  string title = 2;
+  int64 teacher_id = 3; // owner: attempt-service uses it to let only that teacher open the dashboard
+  repeated AnswerKeyQuestion questions = 4;
+}
+
+message AnswerKeyQuestion {
+  int64 question_id = 1;
+  string text = 2;
+  string explanation = 3;
+  int64 correct_choice_id = 4;
+  repeated AnswerKeyChoice choices = 5; // needed to show the detail of a result and to ask for an explanation
+}
+
+message AnswerKeyChoice {
+  int64 choice_id = 1;
+  string text = 2;
+}

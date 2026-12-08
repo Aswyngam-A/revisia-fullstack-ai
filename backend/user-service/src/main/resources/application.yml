@@ -1,0 +1,6 @@
+# Only what is needed to reach the config server; everything else is in config-repo/user-service.yml
+spring:
+  application:
+    name: user-service
+  config:
+    import: configserver:http://localhost:8888

@@ -1,0 +1,6 @@
+# Only what is needed to reach the config server; everything else is in config-repo/api-gateway.yml
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: configserver:http://localhost:8888

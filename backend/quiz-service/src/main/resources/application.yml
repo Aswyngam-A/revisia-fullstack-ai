@@ -1,0 +1,6 @@
+# Only what is needed to reach the config server; everything else is in config-repo/quiz-service.yml
+spring:
+  application:
+    name: quiz-service
+  config:
+    import: configserver:http://localhost:8888

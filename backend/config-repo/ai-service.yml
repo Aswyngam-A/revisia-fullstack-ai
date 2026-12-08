@@ -1,0 +1,25 @@
+server:
+  port: 8084
+spring:
+  grpc:
+    server:
+      port: 9084   # gRPC port (HTTP stays on 8084)
+  ai:
+    # Default provider: Google Gemini through its OpenAI-compatible endpoint.
+    # (To use Groq instead, start with --spring.profiles.active=groq: see ai-service-groq.yml)
+    openai:
+      # "not-set" lets the service start with the "stub" profile without any key;
+      # the real implementation refuses to start if the key is missing.
+      api-key: ${GEMINI_API_KEY:not-set}
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai   # the client adds /chat/completions
+      chat:
+        options:
+          model: ${AI_MODEL:gemini-3.1-flash-lite}   # chosen because the bigger Flash models answer 503 "high demand". Google retires names often: check the list before a demo
+          temperature: 0.3
+          reasoning-effort: low   # without it Gemini "thinks" for several seconds before answering
+          max-retries: 4          # the client retries 429 / 503 ("high demand") with a growing delay
+          timeout: 60s
+
+ai:
+  # The course text is cut to this size before being sent (a whole PDF can be huge and the free quotas are small)
+  max-course-chars: 60000
